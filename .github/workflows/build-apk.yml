@@ -36,7 +36,13 @@ jobs:
       - name: Instalar Capacitor y generar proyecto Android
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "Redline Strike" "com.redlinestrike.game" --web-dir=dist
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.redlinestrike.game",
+            "appName": "Redline Strike",
+            "webDir": "dist"
+          }
+          EOF
           npx cap add android
           npx cap sync android
 
