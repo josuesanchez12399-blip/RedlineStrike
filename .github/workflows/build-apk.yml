@@ -30,12 +30,12 @@ jobs:
 
       - name: Instalar dependencias y compilar web
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Instalar Capacitor y generar proyecto Android
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           npx cap init "Redline Strike" "com.redlinestrike.game" --web-dir=dist
           npx cap add android
           npx cap sync android
